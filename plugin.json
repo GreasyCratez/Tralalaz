@@ -1,0 +1,28 @@
+{
+  "name": "Tralalaz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Trlz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "TRALALAZ",
+  "knobs": [
+    { "parameter": 4, "label": "Mode" },
+    { "parameter": 8, "label": "Divide" },
+    { "parameter": 2, "label": "Wet" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 5, "label": "Scale" },
+    { "parameter": 3, "label": "Option" },
+    { "parameter": 21, "label": "Envelope" }
+  ],
+  "file32": "VST/tralalaz-arm32.so",
+  "file64": "VST/tralalaz-arm64.so",
+  "description": "An arpeggiator pedal made of pitch shifts: an 8-step sequencer walks whatever you play through a scale (27 built in, 3 of your own), in 8 modes from clean shifting to sine, square, held notes, glitch and a toy box, with 9 sequence effects on a footswitch and 4 step envelopes. Follows the MPC's tempo. In the style of an arpeggiating pitch-shift pedal.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

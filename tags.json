@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "tralalaz",
+  "kind": "effect",
+  "style": "pitch-vocal",
+  "family": "Mod",
+  "tags": ["arpeggiator", "pitch-shifter", "sequencer", "tempo-sync", "glitch", "pedal-style", "circuit-bent"],
+  "clap": ["audio-effect", "pitch-shifter", "glitch", "stereo"],
+  "vst3": "Fx|Pitch Shift"
+}
