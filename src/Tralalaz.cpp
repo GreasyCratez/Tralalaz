@@ -5,7 +5,7 @@
 //
 // Signal flow and the sequencer: src/tll_engine.h. Parameters: src/tll_params.h (order frozen once released).
 //
-// Threads: built the MoodRing 0.1.3 / Hybridz way. Tralalaz never calls the host, never writes its own parameters and
+// Threads: built the MoodRing 0.1.3 / Hybridz way. Tralalaz never calls the host (the one exception: after a preset pick, see gc_preset_report.h), never writes its own parameters and
 // starts no threads. prepare()/reset() only raise a flag; the engine is prepared and reset at the start of the next
 // block, on the audio thread. Footswitches and touch keys are read as parameter changes on the audio thread:
 // every change of Tap is a tap, every change of Seq FX On also fires Retrigger, the latest touch key pressed wins.
@@ -15,6 +15,7 @@
 // MIDI note control become Clock = MPC (the MPC's own tempo and song position).
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "tll_engine.h"
 #include "tll_params.h"
 
@@ -223,7 +224,7 @@ private:
         i.name = "Tralalaz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('T', 'r', 'l', 'z');   // == "uid" in plugin.json
-        i.version = 100;
+        i.version = 1030;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -311,4 +312,4 @@ private:
     int tapCount_ = 0, sfxPress_ = 0, keyClock_ = 0, keyOrder_[8] = {};
 };
 
-MPC_PLUGIN_ENTRY(Tralalaz)
+GC_PLUGIN_ENTRY(Tralalaz)
