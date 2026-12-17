@@ -110,3 +110,25 @@ every bend turned up). Bends use their own random generator.
 66 parameters, order frozen once released (`src/tll_params.h`). CPU on this PC (one instance, 48 kHz, 128-sample
 blocks): 0.1-0.3 % of a core in every mode except the two Sine modes (0.9 %, the tracker). The MPC's ARM core is
 several times slower: expect a few percent, the Sine modes the most.
+
+## Reskin 2026-12-14 (0.2.0): the pedal in 3D, on a wooden table
+
+Asked for by the owner on 2026-12-14: the house 3D pedal style (Howlz / Junkz / Chirpz), with a beautiful scene behind
+the pedal: a warm wooden table (procedural wood in Blender: planks with seams, grain that warps along each plank, a
+satin varnish, a pool of light with a soft fall-off). Skin only: no DSP, parameter or Q-Link change
+(`skins/Q-Links.json` byte-identical to 0.1.3, checked with `cmp`). Route: handbook `references/pedal-3d-process.md`.
+
+Files: `tools/face_geom.py` (positions, in the reference photo's pixels), `tools/face_paint.py` (the flat print),
+`tools/render_pedal.py` (Blender 5.1: the box, the table, the lights; writes `tools/chassis/pedal.png`, `table.png`
+and `anchors.json`), `tools/make_skin.py` (live parts over the plate, the deck, the other pages).
+
+* Parts: the four big knobs are turned black domes with the house engraved pointer (`shared/knob_indent_line.py`) and
+  their value on the cap; the touch keys and the RANDOM tact light lilac in their own plane; the ENVELOPE tact shows
+  four dots (the lit one is the envelope); the three footswitches are clear buttons over the rendered chrome; the five
+  lamps are the usual `led_*` strips (lit with `tools/led_glow.py`); the OLED bars are placed from the window's
+  projected corners.
+* Logo: the Greasy.wtf mark replaces the maker's name at the foot of the face; our record crate stays top left.
+* Pages: PEDAL is the plate plus the KNOB PAGES deck (slate panel, frosted cards); SEQ and USER keep their panels on the
+  empty table (`table.png`, same camera and light); BENT is the shared circuit-board page and is unchanged.
+* The old flat 2D face (0.1.x) is gone; its photo-pixel layout lives on in `face_geom.py`.
+
